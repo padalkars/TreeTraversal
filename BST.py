@@ -4,17 +4,14 @@ class Tree():
 		self.right = None
 		self.value = value
 		
-	def get_root(self):
-		return self
-		
+	
 class BST(Tree):
 	def __init__(self, arr):
 		self.arr = arr #Initialize the array
 	
 	def create_tree(self, root, value):
 		if(root == None):
-			tree_obj = Tree(value) #Initialize a root object
-			root = tree_obj.get_root()
+			root = Tree(value) #Initialize a root object
 			
 			return root
 			
@@ -50,17 +47,31 @@ class BST(Tree):
 		if(not root):
 			return 0
 			
-		if(root.left):
-			left_height = 1 + self.get_height(root.left)
+		left_height = 1 + self.get_height(root.left)
+		right_height = 1 + self.get_height(root.right)
 		
-		if(root.right):
-			right_height = 1 + self.get_height(root.right)
-			
 		return max(left_height, right_height)
 	
+	def level_order_traversal(self,root, h):
+		if(not root):
+			return None
+		
+		if(h==1):
+			return f"{root.value}"
+		
+		left = self.level_order_traversal(root.left, h-1)
+		right = self.level_order_traversal(root.right, h-1)
+
+		return f"{left}--{right}"
+
+
 	def levelOrder(self, root):
 		height_of_tree = self.get_height(root)
-		
+		for h in range(1,height_of_tree+1):
+			current_level = self.level_order_traversal(root, h)
+			print(f"Level {h}")
+			print(current_level)
+			
 	
 	def driver(self):
 		#Insert nodes at the respective positions in the tree
@@ -77,6 +88,10 @@ class BST(Tree):
 		
 		print("Post-order traversal")
 		self.postOrder(root)
+
+		print("Level-order traversal")
+		self.levelOrder(root)
+
 
 #Start
 n = int(input("Enter the number of entries in the array:- "))
